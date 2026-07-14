@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diagnosis Risiko Gagal Jantung</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero card">
+      <div>
+        <p class="eyebrow">Machine Learning Diagnosis</p>
+        <h1>Prediksi Risiko Gagal Jantung</h1>
+        <p class="subtitle">Klik <b>Pilih File Data</b> untuk mengunggah dataset pasien mentah (CSV) atau fitur terekstraksi (Excel), lalu klik <b>Prediksi</b>.</p>
+      </div>
+      <div class="status-box">
+        <span class="status-dot"></span>
+        <strong>Model aktif</strong>
+        <small>64 fitur dari features.pkl</small>
+      </div>
+    </section>
+
+    <section class="layout">
+      <form id="diagnosis-form" class="card input-card">
+        <div class="card-head">
+          <div>
+            <h2>Data Pasien</h2>
+            <p>Unggah file dataset pasien (CSV/Excel) hasil ekstraksi sinyal.</p>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <input type="file" id="file-upload" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display: none" />
+          <button type="button" id="btn-upload" class="btn-secondary">Pilih File Data</button>
+          <button type="submit" class="btn-primary">Prediksi</button>
+        </div>
+
+        <div id="file-status" class="help-text" style="margin-bottom: 16px; color: var(--primary)">Belum ada file terpilih.</div>
+
+        <details class="advanced-box">
+          <summary>Lihat / edit 64 fitur teknis</summary>
+          <p class="help-text">Field ini biasanya berasal dari proses ekstraksi sinyal, bukan diisi manual oleh pasien.</p>
+          <div id="fields" class="fields-grid"></div>
+        </details>
+      </form>
+
+      <section class="card result-card">
+        <div class="card-head">
+          <div>
+            <h2>Hasil</h2>
+            <p id="mode-label">Belum diprediksi</p>
+          </div>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <div class="pulse"></div>
+          <h3>Belum ada hasil</h3>
+          <p>Pilih file data terlebih dahulu, lalu klik Prediksi.</p>
+        </div>
+
+        <div id="result" class="result hidden">
+          <span class="label">Diagnosis</span>
+          <h3 id="diagnosis"></h3>
+
+          <span class="label">Confidence</span>
+          <div class="meter"><div id="confidence-bar"></div></div>
+          <p id="confidence-text" class="muted"></p>
+
+          <div class="advice">
+            <span class="label">Catatan</span>
+            <p id="advice-text"></p>
+          </div>
+        </div>
+
+        <p id="error" class="error hidden"></p>
+      </section>
+    </section>
+
+    <footer>Hasil prediksi hanya untuk bantuan awal dan keperluan akademik, bukan pengganti diagnosis dokter.</footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
